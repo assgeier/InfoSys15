@@ -1,0 +1,33 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.35, ranksep=0.4];
+node [shape=record, style="filled", fontname="Times New Roman", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+ch [label="{NotificationChannel||+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+em [label="{EmailChannel|- EMAIL_PATTERN Pattern\l|+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+sms [label="{SmsChannel|- MAX_DIGITS int = 15\l|+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+in [label="{InternalChannel||+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+f [label="{ChannelFactory||+ get(ChannelType) NotificationChannel\l}", fillcolor="#F7FBFF", color="#2F5597"];
+s [label="{NotificationService|- factory ChannelFactory\l|+ notify(NotificationRequest) NotificationResult\l- checkRequest(NotificationRequest) String\l}", fillcolor="#F7FBFF", color="#2F5597"];
+p [label="{NotificationRequestParser||+ parse(String) NotificationRequest\l}", fillcolor="#F7FBFF", color="#2F5597"];
+b [label="{BatchProcessor|- service NotificationService\l- parser NotificationRequestParser\l|+ process(List) List\l}", fillcolor="#F7FBFF", color="#2F5597"];
+m [label="{Main||+ main(String[]) void\l}", fillcolor="#F7FBFF", color="#2F5597"];
+bc [label="{BoundaryChecks||+ main(String[]) void\l}", fillcolor="#F7FBFF", color="#2F5597"];
+req [label="{NotificationRequest|+ type ChannelType\l+ recipient String\l+ message String\l|}", fillcolor="#F7FBFF", color="#2F5597"];
+res [label="{NotificationResult|+ success boolean\l+ details String\l|}", fillcolor="#F7FBFF", color="#2F5597"];
+ct [label="{«enum» ChannelType|EMAIL, SMS, INTERNAL|}", fillcolor="#F7FBFF", color="#2F5597"];
+em -> ch [label="implements",arrowhead=empty,style=dashed];
+sms -> ch [label="implements",arrowhead=empty,style=dashed];
+in -> ch [label="implements",arrowhead=empty,style=dashed];
+f -> ch [label="creates",style=dashed,arrowhead=open];
+s -> f [label="1",arrowtail=odiamond,dir=both];
+s -> ch [label="uses",style=dashed,arrowhead=open];
+s -> req [label="uses",style=dashed,arrowhead=open];
+s -> res [label="uses",style=dashed,arrowhead=open];
+f -> ct [label="uses",style=dashed,arrowhead=open];
+b -> s [label="1",arrowtail=odiamond,dir=both];
+b -> p [label="1",arrowtail=odiamond,dir=both];
+p -> req [label="creates",style=dashed,arrowhead=open];
+m -> b [label="creates",style=dashed,arrowhead=open];
+bc -> b [label="uses",style=dashed,arrowhead=open];
+bc -> s [label="uses",style=dashed,arrowhead=open];
+}
